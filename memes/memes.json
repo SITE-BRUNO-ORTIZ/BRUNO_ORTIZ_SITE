@@ -1,23 +1,5 @@
 [
   {
-    "id": "2026-12-03-a-aprovacao-de-2027-comeca-a-ser-construida-em-d",
-    "metricool_id": 405923384,
-    "titulo": "A aprovação de 2027 começa a ser construída em dezembro de 2026. 🏆",
-    "legenda": "Quando o edital sai, quem já estava estudando tem meses de vantagem. E quem já resolveu a escolaridade exigida chega na posse sem susto.\n\nComece agora com a Bruno Ortiz: plano de estudos e requisitos acadêmicos no mesmo acompanhamento.",
-    "imagens": [
-      "memes/2026-12-03-a-aprovacao-de-2027-comeca-a-ser-construida-em-d-1.jpg"
-    ],
-    "credito": "",
-    "publicado": "2026-12-03",
-    "publicar_em": "2026-12-03T10:00:00-03:00",
-    "expira": "2026-12-06",
-    "origem": {
-      "imagens": [
-        "https://static.metricool.com/planner/202610/7646463-file-8792596244186307601.jpeg"
-      ]
-    }
-  },
-  {
     "id": "2026-12-05-como-escolher-o-curso-certo-responda-estas-5-per",
     "metricool_id": 405923466,
     "titulo": "Como escolher o curso certo? Responda estas 5 perguntas antes de se matricular 👇",
@@ -52,11 +34,15 @@
     "metricool_id": 405937472,
     "titulo": "Fim de ano: como estudar sem perder o ritmo",
     "legenda": "Fim de ano chegando. Vai parar de estudar? Não precisa parar, precisa ajustar. 🎄📚\n1️⃣ Menos horas, mais revisão: consolide o que já estudou.\n2️⃣ Faça simulados: descubra seus pontos fracos para 2027.\n3️⃣ Descanse de verdade: folga planejada é estratégia, não culpa.\n\nQuem mantém o ritmo em dezembro volta em janeiro na frente.",
-    "video": "https://static.metricool.com/planner/202610/7646463-file-8624600135139760435.mp4",
+    "video": "memes/2026-12-07-fim-de-ano-como-estudar-sem-perder-o-ritmo.mp4",
     "credito": "",
     "publicado": "2026-12-07",
     "publicar_em": "2026-12-07T12:00:00-03:00",
-    "expira": "2026-12-10"
+    "expira": "2026-12-10",
+    "capa": "memes/2026-12-07-fim-de-ano-como-estudar-sem-perder-o-ritmo.jpg",
+    "origem": {
+      "video": "https://static.metricool.com/planner/202610/7646463-file-8624600135139760435.mp4"
+    }
   },
   {
     "id": "2026-12-08-como-saber-se-a-faculdade-e-reconhecida-pelo-mec",
