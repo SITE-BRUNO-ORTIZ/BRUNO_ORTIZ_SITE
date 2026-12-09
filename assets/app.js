@@ -7,7 +7,7 @@ window.HG = {
   ga4Id: "G-M4WXYDKMWW",                     // Google Analytics 4
   googleAdsId: "AW-18076144707",             // Google Ads
   googleAdsConversao: "AW-18076144707/9ODvCJ2AnZ0dEMOosKtD",
-  dominio: "brunoaprovaconcursos.com.br",    // medição só liga neste domínio (prévias não sujam os dados)
+  dominio: "brunoaprovaconcurso.com.br",    // medição só liga neste domínio (prévias não sujam os dados)
   /* Desde 13/11/2026 a campanha do site otimiza o evento "Contato" (clique no WhatsApp).
      true  = Contato só 1x por pessoa a cada 30 dias (a mesma pessoa não conta várias vezes).
      false = Contato em todo clique. */
