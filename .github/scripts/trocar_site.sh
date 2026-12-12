@@ -64,6 +64,13 @@ elif [[ "$ALVO" == "antigo" ]]; then
 elif [[ "$ALVO" == "atualizar" ]]; then
   if [[ ! -f "$MARCA" ]]; then echo "O site no ar é o antigo. Use 'novo' para publicar o site novo."; exit 1; fi
   if git diff --quiet HEAD origin/site-novo -- . "${FICA[@]}"; then echo "A versão mais recente do site novo já está no ar. Nada a fazer."; exit 0; fi
+  # Proteção: se o site no ar (main) foi mexido depois da branch site-novo, publicar a site-novo apagaria essas mudanças.
+  T_MAIN=$(git log -1 --format=%ct origin/main -- . "${FICA[@]}")
+  T_NOVO=$(git log -1 --format=%ct origin/site-novo -- . "${FICA[@]}")
+  if [[ "$T_MAIN" -gt "$T_NOVO" ]]; then
+    echo "PAREI: o site no ar tem mudanças mais novas que a branch site-novo. Publicar agora voltaria o site para uma versão antiga."
+    echo "Nada foi alterado. Atualize a branch site-novo com o que está no ar antes de usar este botão."; exit 1
+  fi
   guardar backup/site-novo-anterior
   ORIGEM="origin/site-novo"; MSG="Atualiza o site novo"
 else

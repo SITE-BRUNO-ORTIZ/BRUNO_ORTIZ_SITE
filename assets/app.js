@@ -171,7 +171,7 @@ window.HG = {
   if (gab && env) {
     var montar = function () {
       var o = gab.querySelector('input[name="obj"]:checked'), p = gab.querySelector('input[name="prazo"]:checked');
-      var msg = C.saudacao + ' Vim pelo site e quero ' + (o ? o.value : 'orientação') + (p ? ', ' + p.value : '') + '. Pode me passar o diagnóstico gratuito?';
+      var msg = C.saudacao + ' Vim pelo site e quero ' + (o ? o.value : 'orientação') + (p ? ', ' + p.value : '') + '. Pode me passar o diagnóstico?';
       env.setAttribute('data-wa', msg);
       env.setAttribute('data-interesse', interessePorObjetivo(o && o.value) || 'geral');
       env.setAttribute('data-qualificado', '1');
@@ -215,7 +215,7 @@ window.HG = {
   if (document.querySelector('.wa-float')) {
     var proprio = document.querySelector('script[src*="assets/app.js"]');
     var at = document.createElement('script');
-    at.src = (proprio ? proprio.src.replace(/app\.js(\?.*)?$/, 'atendimento.js') : 'assets/atendimento.js') + '?v=20261113a';
+    at.src = (proprio ? proprio.src.replace(/app\.js(\?.*)?$/, 'atendimento.js') : 'assets/atendimento.js') + '?v=20261212a';
     at.defer = true;
     document.body.appendChild(at);
   }

@@ -88,7 +88,7 @@
   box.id = 'hg-chat'; box.hidden = true;
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'false'); box.setAttribute('aria-label', 'Atendimento Bruno Ortiz');
   box.innerHTML =
-    '<div class="hc-top"><span class="hc-sol"><img src="' + simbolo + '" alt=""></span><div class="hc-tit"><b>' + (C.nomeCurto || 'Bruno Ortiz') + '</b><small>Diagnóstico grátis · atendimento on-line</small></div><button type="button" class="hc-x" aria-label="Fechar">×</button></div>' +
+    '<div class="hc-top"><span class="hc-sol"><img src="' + simbolo + '" alt=""></span><div class="hc-tit"><b>' + (C.nomeCurto || 'Bruno Ortiz') + '</b><small>Atendimento on-line pelo WhatsApp</small></div><button type="button" class="hc-x" aria-label="Fechar">×</button></div>' +
     '<div class="hc-corpo" aria-live="polite"></div>' +
     '<div class="hc-pe"><button type="button" class="hc-rec">Recomeçar</button><a class="hc-dir" href="https://wa.me/' + NUM + '?text=' + encodeURIComponent(OLA + ' Vim pelo site e quero orientação.') + '" target="_blank" rel="noopener" data-wa-label="balao-direto">Prefiro ir direto ao WhatsApp</a></div>';
   document.body.appendChild(box);
@@ -168,7 +168,7 @@
     var msg = OLA + ' ' + (resp.nome ? 'Sou ' + resp.nome + '. ' : '') + 'Vim pelo site.\n' +
       '• Quero: ' + resp.obj + '\n• Situação: ' + resp.sit + '\n• Prazo: ' + resp.prazo + '\n' +
       (estadoAtual ? '• Estado: ' + UFS[estadoAtual] + ' (' + estadoAtual + ')\n' : '') +
-      'Pode me passar o diagnóstico gratuito?';
+      'Pode me passar o diagnóstico?';
     var a = document.createElement('a');
     a.className = 'hc-wa'; a.target = '_blank'; a.rel = 'noopener';
     a.setAttribute('data-wa-label', 'balao');
