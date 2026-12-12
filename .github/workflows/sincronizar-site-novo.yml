@@ -1,0 +1,37 @@
+name: "Manter site-novo igual ao site no ar"
+# Roda sozinho a cada mudança na main (site no ar).
+# Copia o conteúdo da main para a branch site-novo, para o botão "ATUALIZAR o site novo"
+# nunca colocar no ar uma versão antiga do site. O histórico da site-novo é mantido.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: troca-de-site
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Copiar o conteúdo da main para a site-novo
+        run: |
+          git config user.name "sincroniza-site-novo"
+          git config user.email "sincroniza-site-novo@users.noreply.github.com"
+          git fetch --quiet origin site-novo
+          if git diff --quiet origin/main origin/site-novo; then
+            echo "A site-novo já está igual ao site no ar."
+            exit 0
+          fi
+          C=$(git commit-tree "origin/main^{tree}" -p origin/site-novo -m "Sincroniza site-novo com o site no ar (main)")
+          git push origin "$C:refs/heads/site-novo"
+          echo "Pronto: site-novo atualizada com o site no ar."
