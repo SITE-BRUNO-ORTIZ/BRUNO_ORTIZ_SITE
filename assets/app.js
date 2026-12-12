@@ -15,7 +15,7 @@ window.HG = {
   social: {                                  // vazio = some do site
     facebook: "https://www.facebook.com/1110130492177431",
     youtube: "https://www.youtube.com/channel/UCFcYFOVcGCRMS1OHLwovt9w",
-    google: "https://www.google.com/search?q=Bruno+Aprova+Concursos",
+    google: "https://www.google.com/maps?cid=13244641194407447021",
     instagram: "",
     tiktok: ""
   }
