@@ -1,0 +1,33 @@
+name: "Vigia do site (segurança e Google)"
+# Confere a cada hora (e depois de cada mudança na main) se o site está no ar, indexável,
+# com os cabeçalhos de segurança e sem código estranho. Se algo der errado, abre um aviso
+# (issue) marcando o dono; quando volta ao normal, fecha sozinho. Não altera o site.
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vigia
+  cancel-in-progress: true
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esperar o Render publicar (só depois de mudança)
+        if: github.event_name == 'push'
+        run: sleep 150
+      - name: Conferir o site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/vigia.py
