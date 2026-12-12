@@ -88,7 +88,7 @@
   box.id = 'hg-chat'; box.hidden = true;
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'false'); box.setAttribute('aria-label', 'Atendimento Bruno Ortiz');
   box.innerHTML =
-    '<div class="hc-top"><span class="hc-sol"><img src="' + simbolo + '" alt=""></span><div class="hc-tit"><b>' + (C.nomeCurto || 'Bruno Ortiz') + '</b><small>Diagnóstico grátis · atendimento on-line</small></div><button type="button" class="hc-x" aria-label="Fechar">×</button></div>' +
+    '<div class="hc-top"><span class="hc-sol"><img src="' + simbolo + '" alt=""></span><div class="hc-tit"><b>' + (C.nomeCurto || 'Bruno Ortiz') + '</b><small>Atendimento on-line pelo WhatsApp</small></div><button type="button" class="hc-x" aria-label="Fechar">×</button></div>' +
     '<div class="hc-corpo" aria-live="polite"></div>' +
     '<div class="hc-pe"><button type="button" class="hc-rec">Recomeçar</button><a class="hc-dir" href="https://wa.me/' + NUM + '?text=' + encodeURIComponent(OLA + ' Vim pelo site e quero orientação.') + '" target="_blank" rel="noopener" data-wa-label="balao-direto">Prefiro ir direto ao WhatsApp</a></div>';
   document.body.appendChild(box);
@@ -157,6 +157,7 @@
       var n = inp.value.trim().replace(/\s+/g, ' ');
       f.remove();
       resp.nome = n;
+      if (n) sess.set('hg_nome', n.split(' ')[0]); /* só para a medição (correspondência avançada do pixel) */
       fala(n || 'Prefiro não dizer', 'eu', fim);
     });
   };
@@ -167,17 +168,26 @@
     var msg = OLA + ' ' + (resp.nome ? 'Sou ' + resp.nome + '. ' : '') + 'Vim pelo site.\n' +
       '• Quero: ' + resp.obj + '\n• Situação: ' + resp.sit + '\n• Prazo: ' + resp.prazo + '\n' +
       (estadoAtual ? '• Estado: ' + UFS[estadoAtual] + ' (' + estadoAtual + ')\n' : '') +
-      'Pode me passar o diagnóstico gratuito?';
+      'Pode me passar o diagnóstico?';
     var a = document.createElement('a');
     a.className = 'hc-wa'; a.target = '_blank'; a.rel = 'noopener';
     a.setAttribute('data-wa-label', 'balao');
     a.setAttribute('data-interesse', resp.int || 'geral');
+    if (!/pesquisando/i.test(resp.prazo || '')) a.setAttribute('data-qualificado', '1'); /* só este vira "Lead" no Meta */
     a.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg);
     a.innerHTML = WA_ICO + '<span>Enviar no WhatsApp</span>';
     corpo.appendChild(a); rolar(); a.focus({ preventScroll: true });
   };
-  var comecar = function (uf) {
+  var NOMES = { graduacao: 'graduação', concursos: 'concurso público', 'servicos-academicos': 'serviço acadêmico', 'ensino-medio': 'ensino médio' };
+  var comecar = function (uf, interesse) {
     corpo.innerHTML = ''; resp = {};
+    if (interesse && PERGUNTAS[interesse] && NOMES[interesse]) {
+      resp.obj = NOMES[interesse]; resp.int = interesse;
+      if (window.HG_interesse) window.HG_interesse(interesse);
+      fala('Oi! 👋 Aqui é o atendimento da Bruno Ortiz. Com 3 perguntas rápidas eu deixo a sua mensagem pronta para a equipe no WhatsApp e você já é atendido no ponto certo.', 'bot');
+      passoSituacao();
+      return;
+    }
     if (uf === 'OUTRO') { fala('Sou de outro estado', 'eu', passoEstado); return; }
     if (uf && UFS[uf]) {
       fala('Sou de ' + UFS[uf] + ' (' + uf + ')', 'eu', function () {
@@ -188,12 +198,13 @@
     passoObjetivo();
   };
 
-  var abrir = function (uf) {
+  var abrir = function (uf, interesse) {
     ultimoFoco = document.activeElement;
     esconderEstados();
     box.hidden = false; flt.setAttribute('aria-expanded', 'true');
     var p = flt.querySelector('.hc-ping'); if (p) p.remove();
-    if (uf) { iniciado = true; comecar(uf); ga('chat_aberto', { pagina: location.pathname, origem: 'balao-estados' }); }
+    if (interesse) { iniciado = true; comecar('', interesse); ga('chat_aberto', { pagina: location.pathname, origem: 'botao-filtro' }); }
+    else if (uf) { iniciado = true; comecar(uf); ga('chat_aberto', { pagina: location.pathname, origem: 'balao-estados' }); }
     else if (!iniciado) { iniciado = true; comecar(); ga('chat_aberto', { pagina: location.pathname }); }
     else { var f = corpo.querySelector('button, input, a'); if (f) f.focus({ preventScroll: true }); }
   };
@@ -209,6 +220,14 @@
   flt.addEventListener('click', function (e) {
     e.preventDefault(); e.stopImmediatePropagation();
     if (box.hidden) abrir(); else fechar();
+  }, true);
+  /* Botões principais das páginas dos anúncios (data-filtro="area"): abrem o balão já na área,
+     em vez de ir direto ao WhatsApp. Sem JS, o link continua indo direto ao WhatsApp. */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('a[data-filtro]');
+    if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    abrir('', b.getAttribute('data-filtro'));
   }, true);
   box.querySelector('.hc-x').addEventListener('click', fechar);
   box.querySelector('.hc-rec').addEventListener('click', function () { ga('chat_passo', { passo: 'recomecar' }); comecar(); });

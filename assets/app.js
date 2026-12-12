@@ -7,11 +7,11 @@ window.HG = {
   ga4Id: "G-M4WXYDKMWW",                     // Google Analytics 4
   googleAdsId: "AW-18076144707",             // Google Ads
   googleAdsConversao: "AW-18076144707/9ODvCJ2AnZ0dEMOosKtD",
-  dominio: "brunoaprovaconcursos.com.br",    // medição só liga neste domínio (prévias não sujam os dados)
-  /* As campanhas de Leads da Meta otimizam o evento "Lead" (1º contato da pessoa em 7 dias).
-     false = Contato em todo clique, como no modelo (padrão).
-     true  = Contato só 1x por pessoa a cada 30 dias (use só se alguma campanha voltar a otimizar "Contato"). */
-  contatoUmaVez: false,
+  dominio: "brunoaprovaconcurso.com.br",    // medição só liga neste domínio (prévias não sujam os dados)
+  /* Desde 13/11/2026 a campanha do site otimiza o evento "Contato" (clique no WhatsApp).
+     true  = Contato só 1x por pessoa a cada 30 dias (a mesma pessoa não conta várias vezes).
+     false = Contato em todo clique. */
+  contatoUmaVez: true,
   social: {                                  // vazio = some do site
     facebook: "https://www.facebook.com/1110130492177431",
     youtube: "https://www.youtube.com/channel/UCFcYFOVcGCRMS1OHLwovt9w",
@@ -28,6 +28,22 @@ window.HG = {
   var medir = host === C.dominio;
   window.HG_medindo = medir;
 
+  /* Correspondência avançada do pixel: ajuda a Meta a reconhecer quem clicou (o pixel criptografa antes de enviar).
+     País sempre; id anônimo fixo do navegador; estado e primeiro nome só se a pessoa informou no balão. */
+  window.HG_dadosPixel = function () {
+    var d = { country: 'br' };
+    try {
+      var eid = localStorage.getItem('hg_eid');
+      if (!eid) { eid = 'hg' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem('hg_eid', eid); }
+      d.external_id = eid;
+    } catch (e) {}
+    try {
+      var uf = sessionStorage.getItem('hg_estado'); if (uf && /^[A-Za-z]{2}$/.test(uf)) d.st = uf.toLowerCase();
+      var nm = sessionStorage.getItem('hg_nome'); if (nm) d.fn = nm.toLowerCase();
+    } catch (e) {}
+    return d;
+  };
+
   /* Meta Pixel */
   if (medir && C.metaPixelId) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -35,10 +51,10 @@ window.HG = {
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', C.metaPixelId);
+    fbq('init', C.metaPixelId, window.HG_dadosPixel());
     fbq('track', 'PageView');
     var area = document.body.getAttribute('data-area');
-    if (area) fbq('track', 'ViewContent', { content_name: area, content_category: 'tutoria-academica' });
+    if (area) fbq('track', 'ViewContent', { content_name: area, content_category: 'graduacoes-concursos' });
   }
 
   /* Google Analytics 4 + Google Ads */
@@ -65,8 +81,10 @@ window.HG = {
      - "whatsapp_click" (GA4): todo clique em qualquer botão de WhatsApp.
      - "Contact" (Meta): todo clique, ou 1x por pessoa a cada 30 dias enquanto contatoUmaVez = true.
        Junto com ele vão a conversão do Google Ads e o "clique_whatsapp" do GA4 (os mesmos do site antigo).
-     - "Lead" (Meta) e "generate_lead" (GA4): só o 1º contato da pessoa em 7 dias
-       e só quando o interesse é graduação, concurso ou serviço acadêmico (nunca ensino médio).
+     - "Lead" (Meta) e "generate_lead" (GA4): só contato QUALIFICADO (link com data-qualificado="1":
+       a pessoa respondeu o balão de perguntas ou o cartão-resposta e não marcou "só estou pesquisando"),
+       1x por pessoa a cada 7 dias e nunca ensino médio. Clique direto no WhatsApp conta só como "Contact".
+       Assim as campanhas de Leads aprendem a buscar quem quer resolver, não curiosos.
      - Toda medição leva a área de interesse. */
   var LEAD_KEY = 'hg_lead_ts', INT_KEY = 'hg_interesse', LEAD_DIAS = 7;
   var CONTATO_KEY = 'bo_contato_zap', CONTATO_DIAS = 30;   /* mesma chave do site antigo: quem já contou não conta de novo */
@@ -95,7 +113,7 @@ window.HG = {
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
     if (!a) return;
-    if (a.classList.contains('wa-float') && document.getElementById('hg-chat')) return; /* abre o balão, não é contato */
+    if ((a.classList.contains('wa-float') || a.hasAttribute('data-filtro')) && document.getElementById('hg-chat')) return; /* abre o balão, não é contato */
     var origem = a.getAttribute('data-wa-label') || document.body.getAttribute('data-area') || 'site';
     var interesse = a.getAttribute('data-interesse') || interesseAtual();
     var pagina = location.pathname;
@@ -104,6 +122,7 @@ window.HG = {
     var comEstado = function (o) { if (estado) o.estado = estado; return o; };
     if (estado) info.estado = estado;
 
+    try { if (window.fbq) fbq('init', C.metaPixelId, window.HG_dadosPixel()); } catch (e) {} /* atualiza estado/nome do balão antes de medir */
     try { if (window.gtag) gtag('event', 'whatsapp_click', comEstado({ origem: origem, interesse: interesse, pagina: pagina, transport_type: 'beacon' })); } catch (e) {}
 
     var primeiroContato = !dentroDe(CONTATO_KEY, CONTATO_DIAS);
@@ -117,7 +136,8 @@ window.HG = {
       try { if (window.gtag && C.ga4Id) gtag('event', 'clique_whatsapp', { send_to: C.ga4Id, pagina: pagina, interesse: interesse }); } catch (e) {}
     }
 
-    if (!dentroDe(LEAD_KEY, LEAD_DIAS) && interesse !== 'ensino-medio') {
+    var qualificado = a.getAttribute('data-qualificado') === '1';
+    if (qualificado && !dentroDe(LEAD_KEY, LEAD_DIAS) && interesse !== 'ensino-medio') {
       store.set(LEAD_KEY, String(Date.now()));
       try { if (window.fbq) fbq('track', 'Lead', info, { eventID: novoId() }); } catch (e) {}
       try { if (window.gtag) gtag('event', 'generate_lead', comEstado({ method: 'whatsapp', origem: origem, interesse: interesse, pagina: pagina, transport_type: 'beacon' })); } catch (e) {}
@@ -151,9 +171,10 @@ window.HG = {
   if (gab && env) {
     var montar = function () {
       var o = gab.querySelector('input[name="obj"]:checked'), p = gab.querySelector('input[name="prazo"]:checked');
-      var msg = C.saudacao + ' Vim pelo site e quero ' + (o ? o.value : 'orientação') + (p ? ', ' + p.value : '') + '. Pode me passar o diagnóstico gratuito?';
+      var msg = C.saudacao + ' Vim pelo site e quero ' + (o ? o.value : 'orientação') + (p ? ', ' + p.value : '') + '. Pode me passar o diagnóstico?';
       env.setAttribute('data-wa', msg);
       env.setAttribute('data-interesse', interessePorObjetivo(o && o.value) || 'geral');
+      env.setAttribute('data-qualificado', '1');
       env.href = window.HG_wa(msg);
       return o;
     };
@@ -194,7 +215,7 @@ window.HG = {
   if (document.querySelector('.wa-float')) {
     var proprio = document.querySelector('script[src*="assets/app.js"]');
     var at = document.createElement('script');
-    at.src = (proprio ? proprio.src.replace(/app\.js(\?.*)?$/, 'atendimento.js') : 'assets/atendimento.js') + '?v=20261029c';
+    at.src = (proprio ? proprio.src.replace(/app\.js(\?.*)?$/, 'atendimento.js') : 'assets/atendimento.js') + '?v=20261212a';
     at.defer = true;
     document.body.appendChild(at);
   }

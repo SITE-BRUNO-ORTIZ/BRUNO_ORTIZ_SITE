@@ -43,7 +43,7 @@ def separar(texto):
         s = ln.strip()
         if re.search(r"Cr[ée]ditos?:", s):
             continue
-        if s.startswith(("📲", "🌐")) or "brunoaprovaconcursos.com.br" in s or "99607-7793" in s:
+        if s.startswith(("📲", "🌐")) or "brunoaprovaconcursos.com.br" in s or "brunoaprovaconcurso.com.br" in s or "99607-7793" in s:
             continue
         if s and all(p.startswith("#") for p in s.split()):
             continue

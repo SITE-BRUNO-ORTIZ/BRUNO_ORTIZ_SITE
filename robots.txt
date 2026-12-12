@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /.github/
 
-Sitemap: https://brunoaprovaconcursos.com.br/sitemap.xml
+Sitemap: https://brunoaprovaconcurso.com.br/sitemap.xml
