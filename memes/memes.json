@@ -1,23 +1,5 @@
 [
   {
-    "id": "2026-12-10-metas-2027",
-    "metricool_id": 462133688,
-    "titulo": "Metas 2027 ✅",
-    "legenda": "☑️ Aprovação no concurso\n☑️ Graduação ou pós concluída\n☑️ Posse tomada\n\nQual delas é a sua? Conta aqui nos comentários 👇\n\nSeja qual for, a Bruno Ortiz monta o plano com você e acompanha até o fim.",
-    "imagens": [
-      "memes/2026-12-10-metas-2027-1.jpg"
-    ],
-    "credito": "",
-    "publicado": "2026-12-10",
-    "publicar_em": "2026-12-10T10:00:00-03:00",
-    "expira": "2026-12-13",
-    "origem": {
-      "imagens": [
-        "https://static.metricool.com/planner/202610/7646463-file-3548549671027078368.jpeg"
-      ]
-    }
-  },
-  {
     "id": "2026-12-12-simulados-por-que-fazer-e-como",
     "metricool_id": 462133786,
     "titulo": "Simulados: por que fazer e como",
@@ -38,18 +20,29 @@
     "titulo": "Seu plano de estudos para 2027 em 4 fases 🗓️",
     "legenda": "1️⃣ Base: matérias que caem em quase todo concurso\n2️⃣ Aprofundamento: específicas do cargo\n3️⃣ Questões: banca, caderno de erros e revisões\n4️⃣ Reta final: simulados e revisão intensa\n\nE em paralelo, o tempo todo: escolaridade e títulos resolvidos, para a aprovação virar posse.\n\nSalve este post e monte seu plano 2027 com a Bruno Ortiz. 📌",
     "imagens": [
-      "https://static.metricool.com/planner/202610/7646463-file-1288538487365753662.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-6679498870244937459.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-2552054987093377112.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-12159572329246884226.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-12690686697441315565.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-14228319893073019559.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-14463836274212850661.jpeg"
+      "memes/2026-12-14-seu-plano-de-estudos-para-2027-em-4-fases-1.jpg",
+      "memes/2026-12-14-seu-plano-de-estudos-para-2027-em-4-fases-2.jpg",
+      "memes/2026-12-14-seu-plano-de-estudos-para-2027-em-4-fases-3.jpg",
+      "memes/2026-12-14-seu-plano-de-estudos-para-2027-em-4-fases-4.jpg",
+      "memes/2026-12-14-seu-plano-de-estudos-para-2027-em-4-fases-5.jpg",
+      "memes/2026-12-14-seu-plano-de-estudos-para-2027-em-4-fases-6.jpg",
+      "memes/2026-12-14-seu-plano-de-estudos-para-2027-em-4-fases-7.jpg"
     ],
     "credito": "",
     "publicado": "2026-12-14",
     "publicar_em": "2026-12-14T12:00:00-03:00",
-    "expira": "2026-12-17"
+    "expira": "2026-12-17",
+    "origem": {
+      "imagens": [
+        "https://static.metricool.com/planner/202610/7646463-file-1288538487365753662.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-6679498870244937459.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-2552054987093377112.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-12159572329246884226.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-12690686697441315565.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-14228319893073019559.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-14463836274212850661.jpeg"
+      ]
+    }
   },
   {
     "id": "2026-12-15-tcc-sem-desespero-em-4-passos",
