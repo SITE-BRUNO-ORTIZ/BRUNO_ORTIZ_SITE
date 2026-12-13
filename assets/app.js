@@ -215,7 +215,7 @@ window.HG = {
   if (document.querySelector('.wa-float')) {
     var proprio = document.querySelector('script[src*="assets/app.js"]');
     var at = document.createElement('script');
-    at.src = (proprio ? proprio.src.replace(/app\.js(\?.*)?$/, 'atendimento.js') : 'assets/atendimento.js') + '?v=20261212a';
+    at.src = (proprio ? proprio.src.replace(/app\.js(\?.*)?$/, 'atendimento.js') : 'assets/atendimento.js') + '?v=20261213a';
     at.defer = true;
     document.body.appendChild(at);
   }

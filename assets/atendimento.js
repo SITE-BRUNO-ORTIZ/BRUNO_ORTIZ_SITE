@@ -21,7 +21,7 @@
       ]
     },
     graduacao: { txt: 'Legal! Como está a sua graduação hoje?', ops: ['Ainda não comecei', 'Comecei e parei ou tranquei', 'Já sou formado e quero outro curso', 'Preciso do diploma para vaga, promoção ou concurso'] },
-    concursos: { txt: 'Certo! Em que ponto você está?', ops: ['Vou começar a estudar agora', 'Estudo, mas não consigo passar', 'Tenho um edital aberto', 'Preciso da escolaridade que o cargo pede'] },
+    concursos: { txt: 'Certo! Em que ponto você está?', ops: ['Vou começar agora', 'Já tentei e não passei', 'Tenho um edital aberto', 'Preciso da escolaridade que o cargo pede'] },
     'servicos-academicos': { txt: 'Entendi. Com o que você precisa de ajuda?', ops: ['Matrícula ou transferência', 'Aproveitamento de disciplinas', 'TCC e normas ABNT', 'Pós-graduação', 'Diploma e registro'] },
     'ensino-medio': { txt: 'Certo! Você já sabe qual caminho quer seguir?', ops: ['ENCCEJA', 'EJA a distância', 'Ainda não sei'] },
     prazo: { txt: 'E para quando você precisa resolver isso?', ops: ['O quanto antes', 'Nos próximos meses', 'Só estou pesquisando'] }
