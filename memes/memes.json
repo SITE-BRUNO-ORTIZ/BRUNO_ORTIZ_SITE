@@ -49,11 +49,15 @@
     "metricool_id": 462133821,
     "titulo": "Bruno Ortiz Graduações e Concursos em 20 segundos",
     "legenda": "Bruno Ortiz Graduações e Concursos em 20 segundos ⏱️\n🎯 Para quem vai prestar concurso: leitura do edital, plano de estudos, revisões, simulados e requisitos da posse.\n🎓 Para quem quer a graduação: escolha do curso, preparação para as provas, TCC e diploma.\n\nA gente cuida das etapas com você até o fim.",
-    "video": "https://static.metricool.com/planner/202610/7646463-file-16741713909459558864.mp4",
+    "video": "memes/2026-12-17-bruno-ortiz-em-20-segundos.mp4",
     "credito": "",
     "publicado": "2026-12-17",
     "publicar_em": "2026-12-17T17:30:00-03:00",
-    "expira": "2026-12-20"
+    "expira": "2026-12-20",
+    "capa": "memes/2026-12-17-bruno-ortiz-em-20-segundos.jpg",
+    "origem": {
+      "video": "https://static.metricool.com/planner/202610/7646463-file-16741713909459558864.mp4"
+    }
   },
   {
     "id": "2026-12-19-4-mitos-sobre-graduacao-ead",
