@@ -1,20 +1,5 @@
 [
   {
-    "id": "2026-12-12-simulados-por-que-fazer-e-como",
-    "metricool_id": 462133786,
-    "titulo": "Simulados: por que fazer e como",
-    "legenda": "Estuda muito, mas trava na hora da prova? Faltam simulados. ⏱️\nEles treinam o que o estudo sozinho não treina:\n\n🕐 Tempo de prova\n😮‍💨 Controle da ansiedade\n🎯 Pontos fracos para a revisão\n\nCom a Bruno Ortiz, os simulados entram no seu cronograma.",
-    "video": "memes/2026-12-12-simulados-por-que-fazer-e-como.mp4",
-    "credito": "",
-    "publicado": "2026-12-12",
-    "publicar_em": "2026-12-12T10:00:00-03:00",
-    "expira": "2026-12-15",
-    "capa": "memes/2026-12-12-simulados-por-que-fazer-e-como.jpg",
-    "origem": {
-      "video": "https://static.metricool.com/planner/202610/7646463-file-14412997694399737644.mp4"
-    }
-  },
-  {
     "id": "2026-12-14-seu-plano-de-estudos-para-2027-em-4-fases",
     "metricool_id": 462133704,
     "titulo": "Seu plano de estudos para 2027 em 4 fases 🗓️",
@@ -49,22 +34,30 @@
     "metricool_id": 462133809,
     "titulo": "TCC sem desespero em 4 passos",
     "legenda": "TCC sem desespero em 4 passos 📝\n1️⃣ Tema viável: algo que dá para pesquisar no prazo.\n2️⃣ Cronograma: capítulos com datas de entrega.\n3️⃣ Escreva todo dia: uma página por dia vira um trabalho inteiro.\n4️⃣ Revise e formate: normas e referências antes da entrega.\n\nNa Bruno Ortiz, a gente cuida das etapas da sua graduação, do TCC ao diploma.",
-    "video": "https://static.metricool.com/planner/202610/7646463-file-4687133765266622680.mp4",
+    "video": "memes/2026-12-15-tcc-sem-desespero-em-4-passos.mp4",
     "credito": "",
     "publicado": "2026-12-15",
     "publicar_em": "2026-12-15T12:00:00-03:00",
-    "expira": "2026-12-18"
+    "expira": "2026-12-18",
+    "capa": "memes/2026-12-15-tcc-sem-desespero-em-4-passos.jpg",
+    "origem": {
+      "video": "https://static.metricool.com/planner/202610/7646463-file-4687133765266622680.mp4"
+    }
   },
   {
     "id": "2026-12-17-bruno-ortiz-em-20-segundos",
     "metricool_id": 462133821,
     "titulo": "Bruno Ortiz Graduações e Concursos em 20 segundos",
     "legenda": "Bruno Ortiz Graduações e Concursos em 20 segundos ⏱️\n🎯 Para quem vai prestar concurso: leitura do edital, plano de estudos, revisões, simulados e requisitos da posse.\n🎓 Para quem quer a graduação: escolha do curso, preparação para as provas, TCC e diploma.\n\nA gente cuida das etapas com você até o fim.",
-    "video": "https://static.metricool.com/planner/202610/7646463-file-16741713909459558864.mp4",
+    "video": "memes/2026-12-17-bruno-ortiz-em-20-segundos.mp4",
     "credito": "",
     "publicado": "2026-12-17",
     "publicar_em": "2026-12-17T17:30:00-03:00",
-    "expira": "2026-12-20"
+    "expira": "2026-12-20",
+    "capa": "memes/2026-12-17-bruno-ortiz-em-20-segundos.jpg",
+    "origem": {
+      "video": "https://static.metricool.com/planner/202610/7646463-file-16741713909459558864.mp4"
+    }
   },
   {
     "id": "2026-12-19-4-mitos-sobre-graduacao-ead",

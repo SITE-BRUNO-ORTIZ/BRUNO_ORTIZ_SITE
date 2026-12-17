@@ -12,6 +12,9 @@ window.HG = {
      true  = Contato só 1x por pessoa a cada 30 dias (a mesma pessoa não conta várias vezes).
      false = Contato em todo clique. */
   contatoUmaVez: true,
+  /* Valor estimado de cada Lead (quem responde o balão e clica no WhatsApp), em reais, enviado à Meta.
+     Conta: ticket mínimo de R$ 2.400 x 5% de fechamento = R$ 120. Ajuste quando souber a taxa real. 0 = não envia valor. */
+  valorLead: 120,
   social: {                                  // vazio = some do site
     facebook: "https://www.facebook.com/1110130492177431",
     youtube: "https://www.youtube.com/channel/UCFcYFOVcGCRMS1OHLwovt9w",
@@ -139,7 +142,9 @@ window.HG = {
     var qualificado = a.getAttribute('data-qualificado') === '1';
     if (qualificado && !dentroDe(LEAD_KEY, LEAD_DIAS) && interesse !== 'ensino-medio') {
       store.set(LEAD_KEY, String(Date.now()));
-      try { if (window.fbq) fbq('track', 'Lead', info, { eventID: novoId() }); } catch (e) {}
+      var infoLead = Object.assign({}, info);
+      if (C.valorLead > 0) { infoLead.value = C.valorLead; infoLead.currency = 'BRL'; }
+      try { if (window.fbq) fbq('track', 'Lead', infoLead, { eventID: novoId() }); } catch (e) {}
       try { if (window.gtag) gtag('event', 'generate_lead', comEstado({ method: 'whatsapp', origem: origem, interesse: interesse, pagina: pagina, transport_type: 'beacon' })); } catch (e) {}
     }
   }, true);
