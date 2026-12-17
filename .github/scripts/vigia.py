@@ -22,7 +22,7 @@ ROTULO = "vigia"
 # (pode ser código injetado). Se a agência adicionar um serviço de verdade, inclua o domínio nesta lista.
 DOMINIOS_PERMITIDOS = {
     "brunoaprovaconcurso.com.br", "wa.me", "api.whatsapp.com", "fonts.googleapis.com", "fonts.gstatic.com",
-    "schema.org", "www.youtube.com", "www.youtube-nocookie.com", "www.facebook.com", "connect.facebook.net",
+    "schema.org", "www.youtube.com", "www.youtube-nocookie.com", "i.ytimg.com", "www.facebook.com", "connect.facebook.net",
     "www.google.com", "www.googletagmanager.com", "static.metricool.com",
 }
 PALAVRAS_PROIBIDAS = re.compile(r"tutoria|\btutor\b|gr[aá]tis|gratuit[oa]", re.I)
