@@ -1,20 +1,5 @@
 [
   {
-    "id": "2026-12-15-tcc-sem-desespero-em-4-passos",
-    "metricool_id": 462133809,
-    "titulo": "TCC sem desespero em 4 passos",
-    "legenda": "TCC sem desespero em 4 passos 📝\n1️⃣ Tema viável: algo que dá para pesquisar no prazo.\n2️⃣ Cronograma: capítulos com datas de entrega.\n3️⃣ Escreva todo dia: uma página por dia vira um trabalho inteiro.\n4️⃣ Revise e formate: normas e referências antes da entrega.\n\nNa Bruno Ortiz, a gente cuida das etapas da sua graduação, do TCC ao diploma.",
-    "video": "memes/2026-12-15-tcc-sem-desespero-em-4-passos.mp4",
-    "credito": "",
-    "publicado": "2026-12-15",
-    "publicar_em": "2026-12-15T12:00:00-03:00",
-    "expira": "2026-12-18",
-    "capa": "memes/2026-12-15-tcc-sem-desespero-em-4-passos.jpg",
-    "origem": {
-      "video": "https://static.metricool.com/planner/202610/7646463-file-4687133765266622680.mp4"
-    }
-  },
-  {
     "id": "2026-12-17-bruno-ortiz-em-20-segundos",
     "metricool_id": 462133821,
     "titulo": "Bruno Ortiz Graduações e Concursos em 20 segundos",
@@ -35,17 +20,27 @@
     "titulo": "4 mitos sobre graduação EAD ❌✅",
     "legenda": "❌ EAD é mais fácil → exige mais disciplina\n❌ O diploma vale menos → tem a mesma validade legal, se a instituição é credenciada\n❌ Não serve para concurso → serve, se for a formação exigida e o curso estiver regular\n❌ Você fica sozinho → com a Bruno Ortiz, não\n\nArraste para ver cada um e marque quem precisa ver este post. 👇",
     "imagens": [
-      "https://static.metricool.com/planner/202610/7646463-file-6813325878547440298.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-15266676614799441408.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-17939430851384884962.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-14878225935634799668.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-1050349950382699377.jpeg",
-      "https://static.metricool.com/planner/202610/7646463-file-7369068845565651560.jpeg"
+      "memes/2026-12-19-4-mitos-sobre-graduacao-ead-1.jpg",
+      "memes/2026-12-19-4-mitos-sobre-graduacao-ead-2.jpg",
+      "memes/2026-12-19-4-mitos-sobre-graduacao-ead-3.jpg",
+      "memes/2026-12-19-4-mitos-sobre-graduacao-ead-4.jpg",
+      "memes/2026-12-19-4-mitos-sobre-graduacao-ead-5.jpg",
+      "memes/2026-12-19-4-mitos-sobre-graduacao-ead-6.jpg"
     ],
     "credito": "",
     "publicado": "2026-12-19",
     "publicar_em": "2026-12-19T10:00:00-03:00",
-    "expira": "2026-12-22"
+    "expira": "2026-12-22",
+    "origem": {
+      "imagens": [
+        "https://static.metricool.com/planner/202610/7646463-file-6813325878547440298.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-15266676614799441408.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-17939430851384884962.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-14878225935634799668.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-1050349950382699377.jpeg",
+        "https://static.metricool.com/planner/202610/7646463-file-7369068845565651560.jpeg"
+      ]
+    }
   },
   {
     "id": "2026-12-21-4-dicas-para-a-ansiedade-antes-da-prova",
