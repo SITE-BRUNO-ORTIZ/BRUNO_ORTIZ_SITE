@@ -1,20 +1,5 @@
 [
   {
-    "id": "2026-12-17-bruno-ortiz-em-20-segundos",
-    "metricool_id": 462133821,
-    "titulo": "Bruno Ortiz Graduações e Concursos em 20 segundos",
-    "legenda": "Bruno Ortiz Graduações e Concursos em 20 segundos ⏱️\n🎯 Para quem vai prestar concurso: leitura do edital, plano de estudos, revisões, simulados e requisitos da posse.\n🎓 Para quem quer a graduação: escolha do curso, preparação para as provas, TCC e diploma.\n\nA gente cuida das etapas com você até o fim.",
-    "video": "memes/2026-12-17-bruno-ortiz-em-20-segundos.mp4",
-    "credito": "",
-    "publicado": "2026-12-17",
-    "publicar_em": "2026-12-17T17:30:00-03:00",
-    "expira": "2026-12-20",
-    "capa": "memes/2026-12-17-bruno-ortiz-em-20-segundos.jpg",
-    "origem": {
-      "video": "https://static.metricool.com/planner/202610/7646463-file-16741713909459558864.mp4"
-    }
-  },
-  {
     "id": "2026-12-19-4-mitos-sobre-graduacao-ead",
     "metricool_id": 462133866,
     "titulo": "4 mitos sobre graduação EAD ❌✅",
@@ -47,11 +32,15 @@
     "metricool_id": 462133838,
     "titulo": "4 dicas para a ansiedade antes da prova",
     "legenda": "Ansiedade antes da prova? 4 dicas que ajudam 👇\n😴 Durma bem: a memória se consolida no sono.\n📖 Revisão leve: véspera é para resumos, não para conteúdo novo.\n⏰ Chegue cedo: confira local, documento e horário antes.\n🌬️ Respire: travou em uma questão? Pule e volte depois.\n\nE o melhor remédio para a ansiedade é a preparação. A equipe Bruno Ortiz te ajuda a chegar pronto.",
-    "video": "https://static.metricool.com/planner/202610/7646463-file-16755087178876883119.mp4",
+    "video": "memes/2026-12-21-4-dicas-para-a-ansiedade-antes-da-prova.mp4",
     "credito": "",
     "publicado": "2026-12-21",
     "publicar_em": "2026-12-21T12:00:00-03:00",
-    "expira": "2026-12-24"
+    "expira": "2026-12-24",
+    "capa": "memes/2026-12-21-4-dicas-para-a-ansiedade-antes-da-prova.jpg",
+    "origem": {
+      "video": "https://static.metricool.com/planner/202610/7646463-file-16755087178876883119.mp4"
+    }
   },
   {
     "id": "2026-12-24-feliz-natal",
