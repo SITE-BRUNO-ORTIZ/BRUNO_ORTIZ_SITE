@@ -20,12 +20,17 @@
     "titulo": "Feliz Natal! 🎄",
     "legenda": "A equipe Bruno Ortiz deseja a você e à sua família um Natal de paz, descanso e boas energias.\n\nQue 2027 traga a aprovação e o diploma que você tanto merece. A gente vai estar do seu lado nessa jornada.",
     "imagens": [
-      "https://static.metricool.com/planner/202610/7646463-file-5613238054744306109.jpeg"
+      "memes/2026-12-24-feliz-natal-1.jpg"
     ],
     "credito": "",
     "publicado": "2026-12-24",
     "publicar_em": "2026-12-24T10:00:00-03:00",
-    "expira": "2026-12-27"
+    "expira": "2026-12-27",
+    "origem": {
+      "imagens": [
+        "https://static.metricool.com/planner/202610/7646463-file-5613238054744306109.jpeg"
+      ]
+    }
   },
   {
     "id": "2026-12-26-o-que-voce-vai-fazer-diferente-em-2027",
